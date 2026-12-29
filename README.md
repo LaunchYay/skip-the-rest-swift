@@ -1,6 +1,6 @@
 # skip-the-rest-swift
 
-What online software costs for a team of a given size, with the maker's own page behind each price. A Swift client for the free API of [Skip The Rest](https://skiptherest.com), with nothing but Foundation. No key and no account. For macOS, iOS, tvOS, watchOS, visionOS and Linux.
+What online software costs for a team of a given size, with the maker's own page behind each price. A Swift client for the free API of [Skip The Rest](https://skiptherest.com), with nothing but Foundation. No key and no account. The tests run on Linux, also against the real API. It is written for macOS, iOS, tvOS, watchOS and visionOS as well: [open an issue](https://github.com/LaunchYay/skip-the-rest-swift/issues) if something is wrong there.
 
 ```swift
 .package(url: "https://github.com/LaunchYay/skip-the-rest-swift.git", from: "0.1.0")
