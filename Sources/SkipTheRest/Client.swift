@@ -58,6 +58,8 @@ public struct SkipTheRest: Sendable {
         return answer.kinds
     }
 
+    private struct No: Decodable { let error: String }
+
     private func ask<Answer: Decodable>(_ path: String, _ query: [String: String]) async throws -> Answer {
         var parts = URLComponents(string: "https://skiptherest.com/api/\(path)")!
         if !query.isEmpty {
@@ -70,7 +72,6 @@ public struct SkipTheRest: Sendable {
         request.setValue("skip-the-rest-swift/\(Self.version)", forHTTPHeaderField: "User-Agent")
         let (data, status) = try await load(request)
         guard status == 200 else {
-            struct No: Decodable { let error: String }
             let said = (try? JSONDecoder().decode(No.self, from: data))?.error
             throw Refusal(status: status, says: said ?? String(decoding: data.prefix(200), as: UTF8.self))
         }
